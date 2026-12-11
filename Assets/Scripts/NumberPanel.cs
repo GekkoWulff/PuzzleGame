@@ -5,6 +5,8 @@ using UnityEngine;
 public class NumberPanel : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    public UI UI;
     
     public NumberInputPanel Panel1;
     public NumberInputPanel Panel2;
@@ -103,6 +105,11 @@ public class NumberPanel : MonoBehaviour
         subtractFromCurrentPanel();
         GetCurrentPanel().UpdateState(0);
     }
+    
+    public void OnExitButtonClicked()
+    {
+        UI.HideNumberPanel();
+    }
 
     public void AddToCurrentPanel()
     {
@@ -133,6 +140,8 @@ public class NumberPanel : MonoBehaviour
         if (Code == CorrectCode)
         {
             Debug.Log("Correct Code!");
+            UI.getKey();
+            UI.HideNumberPanel();
         }
     }
 

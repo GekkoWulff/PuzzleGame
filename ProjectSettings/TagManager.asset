@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Corgi
   - TheBox
+  - Door
   layers:
   - Default
   - TransparentFX

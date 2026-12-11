@@ -6,7 +6,9 @@ public class Player : MonoBehaviour
     private Keyboard lmao = Keyboard.current;
     public UI ui;
     private bool isCollidingWithBox = false;
+    private bool isCollidingWithDoor = false;
     private SpriteRenderer playerSpriteRenderer;
+    
     public void Awake()
     {
         playerSpriteRenderer = GetComponent<SpriteRenderer>();
@@ -14,6 +16,8 @@ public class Player : MonoBehaviour
 
     public void Move(Vector2 direction)
     {
+        if (ui.getIsNumberPanelShowing())
+            return;
         FaceCorrectDirection(direction);
         Vector2 moveAmount = direction * GameParameters.PlayerMoveSpeed * Time.deltaTime;
         playerSpriteRenderer.transform.Translate(moveAmount);
@@ -40,6 +44,10 @@ public class Player : MonoBehaviour
             isCollidingWithBox = true;
 
         }
+        if (collision.gameObject.tag == "Door")
+        {
+            isCollidingWithDoor = true;
+        }
     }
 
     public void OnCollisionExit2D(Collision2D collision)
@@ -49,13 +57,26 @@ public class Player : MonoBehaviour
             Debug.Log("Bazinga 4");
             isCollidingWithBox = false;
         }
+        if (collision.gameObject.tag == "Door")
+        {
+            isCollidingWithDoor = false;
+        }
     }
 
     public void interactWithObject()
     {
+        if (ui.getIsNumberPanelShowing())
+            return;
         if (isCollidingWithBox)
         {
             ui.ShowNumberPanel();
+        }
+        if (isCollidingWithDoor)
+        {
+            if (ui.hasKey)
+            {
+                Debug.Log("Win condition");
+            }
         }
     }
     
