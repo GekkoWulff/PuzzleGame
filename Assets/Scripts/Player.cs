@@ -1,7 +1,11 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    private Keyboard lmao = Keyboard.current;
+    public UI ui;
+    private bool isCollidingWithBox = false;
     private SpriteRenderer playerSpriteRenderer;
     public void Awake()
     {
@@ -25,6 +29,34 @@ public class Player : MonoBehaviour
         {
             playerSpriteRenderer.flipX = true;
         }
-       
+        
     }
+
+    public void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "TheBox")
+        {
+            Debug.Log("Bazinga 2");
+            isCollidingWithBox = true;
+
+        }
+    }
+
+    public void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "TheBox")
+        {
+            Debug.Log("Bazinga 4");
+            isCollidingWithBox = false;
+        }
+    }
+
+    public void interactWithObject()
+    {
+        if (isCollidingWithBox)
+        {
+            ui.ShowNumberPanel();
+        }
+    }
+    
 }

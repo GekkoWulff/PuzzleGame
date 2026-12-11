@@ -3,13 +3,14 @@ using UnityEngine.InputSystem;
 
 public class KeyboardInput : MonoBehaviour
 {
+    Keyboard keyboard = Keyboard.current;
     public Player Player;
     void Update()
     {
-        Keyboard keyboard = Keyboard.current;
 
         if (keyboard.wKey.isPressed)
         {
+            Debug.Log("Bazinga Up");
             Player.Move(Vector2.up);
         }
         else if (keyboard.sKey.isPressed)
@@ -24,5 +25,12 @@ public class KeyboardInput : MonoBehaviour
         {
             Player.Move(Vector2.right);
         }
+
+        if (keyboard.spaceKey.isPressed)
+        {
+            Player.interactWithObject();
+        }
     }
+    
+    
 }
