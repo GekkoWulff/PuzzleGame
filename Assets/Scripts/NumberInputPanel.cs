@@ -26,6 +26,7 @@ public class NumberInputPanel : MonoBehaviour
     public void Awake()
     {
         PanelImage = GetComponent<Image>();
+        PanelImage.sprite = Input0;
     }
 
     public void UpdateState(int input)
