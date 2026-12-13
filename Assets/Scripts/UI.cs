@@ -4,6 +4,7 @@ public class UI : MonoBehaviour
 {
     public CanvasGroup NumberPanelCanvasGroup;
     public CanvasGroup KeyCanvasGroup;
+    public CanvasGroup EndGameCanvasGroup;
 
     public bool isNumberPanelShowing = false;
     public bool hasKey = false;
@@ -30,4 +31,11 @@ public class UI : MonoBehaviour
         hasKey = true;
         CanvasGroupDisplayer.Show(KeyCanvasGroup);
     }
+
+    public void endGame()
+    {
+        CanvasGroupDisplayer.Hide(KeyCanvasGroup);
+        CanvasGroupDisplayer.Show(EndGameCanvasGroup);
+    }
+    
 }

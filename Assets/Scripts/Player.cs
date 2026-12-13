@@ -76,6 +76,7 @@ public class Player : MonoBehaviour
             if (ui.hasKey)
             {
                 Debug.Log("Win condition");
+                ui.endGame();
             }
         }
     }

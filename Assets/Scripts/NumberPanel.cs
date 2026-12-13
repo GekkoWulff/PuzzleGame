@@ -15,9 +15,14 @@ public class NumberPanel : MonoBehaviour
     
     public int CurrentPanel = 1;
     public bool isPanelFull = false;
-    public string CorrectCode = "1234";
+    public string CorrectCode = "3854";
     
     //List<NumberInputPanel> PanelList = new List<NumberInputPanel> {Panel1, Panel2, Panel3, Panel4};
+
+    public void Awake()
+    {
+        CorrectCode = "3854";
+    }
 
     public void OnButton1Clicked()
     {
@@ -137,6 +142,7 @@ public class NumberPanel : MonoBehaviour
         Code += Panel3.getCurrentState().ToString();
         Code += Panel4.getCurrentState().ToString();
         Debug.Log(Code);
+        Debug.Log(CorrectCode);
         if (Code == CorrectCode)
         {
             Debug.Log("Correct Code!");
